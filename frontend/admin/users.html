@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Users - DOTECH Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <h2>DOTECH</h2>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <nav class="sidebar__nav">
+                <ul>
+                    <li class="nav__item">
+                        <a href="dashboard.html" class="nav__link">
+                            <i class="nav__icon fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="customers.html" class="nav__link">
+                            <i class="nav__icon fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="suppliers.html" class="nav__link">
+                            <i class="nav__icon fas fa-truck"></i>
+                            <span>Suppliers</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="users.html" class="nav__link active">
+                            <i class="nav__icon fas fa-user-shield"></i>
+                            <span>System Users</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header__title">
+                    <h1>System Users</h1>
+                </div>
+                <div class="header__actions">
+                    <button class="btn btn-primary" onclick="openAddUserModal()">
+                        <i class="fas fa-user-plus"></i>
+                        Add User
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Users Card -->
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">All System Users</h2>
+                    </div>
+                    <div class="card__body">
+                        <!-- Search Bar -->
+                        <div class="search-bar">
+                            <i class="search-bar__icon fas fa-search"></i>
+                            <input type="text" id="search-users" placeholder="Search by name, email, or role..."
+                                onkeyup="searchUsers()">
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th onclick="sortUserTable(0)">ID <i class="fas fa-sort"></i></th>
+                                        <th onclick="sortUserTable(1)">Name <i class="fas fa-sort"></i></th>
+                                        <th onclick="sortUserTable(2)">Email <i class="fas fa-sort"></i></th>
+                                        <th onclick="sortUserTable(3)">Role <i class="fas fa-sort"></i></th>
+                                        <th onclick="sortUserTable(4)">Status <i class="fas fa-sort"></i></th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+                            <div class="pagination__info">
+                                Showing <span id="showing-start">0</span> to <span id="showing-end">0</span> of <span
+                                    id="total-records">0</span> users
+                            </div>
+                            <div class="pagination__controls">
+                                <button class="pagination__btn" onclick="previousUserPage()"
+                                    id="prev-btn">Previous</button>
+                                <button class="pagination__btn active" id="page-1" onclick="goToUserPage(1)">1</button>
+                                <button class="pagination__btn" id="page-2" onclick="goToUserPage(2)">2</button>
+                                <button class="pagination__btn" onclick="nextUserPage()" id="next-btn">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div class="modal" id="user-modal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title" id="modal-title">Add System User</h3>
+                <button class="modal__close" onclick="closeUserModal()">×</button>
+            </div>
+            <div class="modal__body">
+                <form id="user-form">
+                    <input type="hidden" id="user-id">
+
+                    <div class="form-group">
+                        <label class="form-label required" for="user-name">Full Name</label>
+                        <input type="text" class="form-control" id="user-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required" for="user-email">Email</label>
+                        <input type="email" class="form-control" id="user-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required" for="user-role">Role</label>
+                        <select class="form-control" id="user-role" required>
+                            <option value="">Select Role</option>
+                            <option value="Super Admin">Super Admin</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Support">Support</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required" for="user-password">Password</label>
+                        <input type="password" class="form-control" id="user-password" required>
+                        <small class="text-gray">Minimum 8 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required" for="user-status">Status</label>
+                        <select class="form-control" id="user-status" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal__content" style="max-width: 400px;">
+            <div class="modal__header">
+                <h3 class="modal__title">Confirm Delete</h3>
+                <button class="modal__close" onclick="closeDeleteModal()">×</button>
+            </div>
+            <div class="modal__body">
+                <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmUserDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+    <script src="js/users.js"></script>
+</body>
+
+</html>

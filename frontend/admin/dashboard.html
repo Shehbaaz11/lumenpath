@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DOTECH Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <h2>DOTECH</h2>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <nav class="sidebar__nav">
+                <ul>
+                    <li class="nav__item">
+                        <a href="dashboard.html" class="nav__link active">
+                            <i class="nav__icon fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="customers.html" class="nav__link">
+                            <i class="nav__icon fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="suppliers.html" class="nav__link">
+                            <i class="nav__icon fas fa-truck"></i>
+                            <span>Suppliers</span>
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="users.html" class="nav__link">
+                            <i class="nav__icon fas fa-user-shield"></i>
+                            <span>System Users</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header__title">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="header__actions">
+                    <div class="header__profile">
+                        <div class="profile__avatar">SA</div>
+                        <div class="profile__info">
+                            <div class="profile__name">Super Admin</div>
+                            <div class="profile__role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card__icon primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3 id="total-customers">0</h3>
+                            <p>Total Customers</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon success">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3 id="total-suppliers">0</h3>
+                            <p>Total Suppliers</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon warning">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3 id="total-users">0</h3>
+                            <p>System Users</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card__icon info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3 id="active-services">0</h3>
+                            <p>Active Services</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">Recent Activity</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-activity">
+                                    <tr>
+                                        <td><span class="badge badge-info">Customer</span></td>
+                                        <td>Ahmed Al-Mansoori</td>
+                                        <td>Registered</td>
+                                        <td>2026-01-13 02:15 AM</td>
+                                        <td><span class="badge badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-success">Supplier</span></td>
+                                        <td>Qatar Clean Services</td>
+                                        <td>Profile Updated</td>
+                                        <td>2026-01-13 01:45 AM</td>
+                                        <td><span class="badge badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-warning">User</span></td>
+                                        <td>Fatima Hassan</td>
+                                        <td>Role Changed</td>
+                                        <td>2026-01-13 01:30 AM</td>
+                                        <td><span class="badge badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-info">Customer</span></td>
+                                        <td>Mohammed Al-Thani</td>
+                                        <td>Registered</td>
+                                        <td>2026-01-13 01:00 AM</td>
+                                        <td><span class="badge badge-success">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-success">Supplier</span></td>
+                                        <td>Doha Pest Control</td>
+                                        <td>Registered</td>
+                                        <td>2026-01-13 12:30 AM</td>
+                                        <td><span class="badge badge-success">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">Quick Actions</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="d-flex gap-2">
+                            <a href="customers.html" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i>
+                                Add Customer
+                            </a>
+                            <a href="suppliers.html" class="btn btn-success">
+                                <i class="fas fa-truck"></i>
+                                Add Supplier
+                            </a>
+                            <a href="users.html" class="btn btn-outline">
+                                <i class="fas fa-user-shield"></i>
+                                Add System User
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+    <script>
+        // Update statistics
+        document.addEventListener('DOMContentLoaded', function () {
+            const stats = getDashboardStats();
+            document.getElementById('total-customers').textContent = stats.customers;
+            document.getElementById('total-suppliers').textContent = stats.suppliers;
+            document.getElementById('total-users').textContent = stats.users;
+            document.getElementById('active-services').textContent = stats.services;
+        });
+    </script>
+</body>
+
+</html>

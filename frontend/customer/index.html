@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DOTECH - Professional on-demand services in Qatar. Book cleaning, AC repair, pest control and more!">
+    <title>DOTECH - We Got It for You! | Book Services Online</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="fas fa-bolt"></i>
+                <span class="logo-text">DOTECH</span>
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="#services" class="nav__link">Services</a></li>
+                    <li class="nav__item"><a href="#how-it-works" class="nav__link">How It Works</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__actions" id="nav-actions">
+                <!-- Show when not logged in -->
+                <button class="btn btn-outline btn-sm" id="loginBtn">Login</button>
+                <button class="btn btn-primary btn-sm" id="signupBtn">Sign Up</button>
+
+                <!-- Show when logged in (hidden by default) -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-menu__toggle" id="userMenuToggle">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-menu__dropdown" id="userMenuDropdown">
+                        <a href="#my-bookings"><i class="fas fa-calendar-check"></i> My Bookings</a>
+                        <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <h1 class="hero__title">We Got It for You!</h1>
+                <p class="hero__subtitle">Professional services delivered to your doorstep in Qatar</p>
+
+                <div class="hero__search">
+                    <input type="text" placeholder="Search for services (cleaning, AC repair, pest control...)"
+                        id="heroSearch">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+
+                <div class="hero__stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Verified Providers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>10,000+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4.9★</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Dynamic) -->
+    <section class="services" id="services">
+        <div class="services__container container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Browse our professional services and book instantly</p>
+
+            <!-- Category Filter -->
+            <div class="category-filter" id="categoryFilter">
+                <button class="category-btn active" data-category="all">All Services</button>
+                <!-- Categories will be loaded dynamically -->
+            </div>
+
+            <!-- Services Grid (Dynamic) -->
+            <div class="services-grid" id="servicesGrid">
+                <!-- Loading State -->
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading services...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step__icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>1. Browse Services</h3>
+                    <p>Choose from our wide range of professional services</p>
+                </div>
+                <div class="step">
+                    <div class="step__icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>2. Book Online</h3>
+                    <p>Select your preferred date and time</p>
+                </div>
+                <div class="step">
+                    <div class="step__icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>3. Get Matched</h3>
+                    <p>We assign a verified professional to your job</p>
+                </div>
+                <div class="step">
+                    <div class="step__icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <h3>4. Service Delivered</h3>
+                    <p>Enjoy quality service at your doorstep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+974 1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@dotech.qa</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Doha, Qatar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Dashboard (Hidden by default, shown when logged in) -->
+    <section class="dashboard" id="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard__header">
+                <h2>My Dashboard</h2>
+                <button class="btn btn-outline btn-sm" id="backToHomeBtn">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <div class="dashboard__grid">
+                <!-- Sidebar Navigation -->
+                <aside class="dashboard__sidebar">
+                    <nav class="dashboard__nav">
+                        <a href="#" class="dashboard__nav-item active" data-section="overview">
+                            <i class="fas fa-th-large"></i>
+                            <span>Overview</span>
+                        </a>
+                        <a href="#" class="dashboard__nav-item" data-section="bookings">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>My Bookings</span>
+                            <span class="badge" id="bookingsCount">0</span>
+                        </a>
+                        <a href="#" class="dashboard__nav-item" data-section="profile">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dashboard__nav-item" data-section="notifications">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                            <span class="badge badge-danger" id="notificationsCount">0</span>
+                        </a>
+                        <a href="#" class="dashboard__nav-item" data-section="addresses">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Saved Addresses</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="dashboard__content">
+                    <!-- Overview Section -->
+                    <div class="dashboard__section active" id="section-overview">
+                        <h3>Welcome back, <span id="dashboardUserName">User</span>!</h3>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-card__icon stat-card__icon--primary">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-card__content">
+                                    <h4 id="totalBookings">0</h4>
+                                    <p>Total Bookings</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card__icon stat-card__icon--success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-card__content">
+                                    <h4 id="completedBookings">0</h4>
+                                    <p>Completed</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card__icon stat-card__icon--warning">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-card__content">
+                                    <h4 id="pendingBookings">0</h4>
+                                    <p>Pending</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card__icon stat-card__icon--info">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-card__content">
+                                    <h4 id="totalSpent">0 QAR</h4>
+                                    <p>Total Spent</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard__quick-actions">
+                            <h4>Quick Actions</h4>
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-btn" onclick="window.location.hash='services'">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Book New Service</span>
+                                </button>
+                                <button class="quick-action-btn" id="viewBookingsBtn">
+                                    <i class="fas fa-list"></i>
+                                    <span>View All Bookings</span>
+                                </button>
+                                <button class="quick-action-btn" id="editProfileBtn">
+                                    <i class="fas fa-user-edit"></i>
+                                    <span>Edit Profile</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="recent-bookings">
+                            <h4>Recent Bookings</h4>
+                            <div id="recentBookingsList">
+                                <div class="loading-state">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Loading bookings...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div class="dashboard__section" id="section-bookings">
+                        <div class="section-header">
+                            <h3>My Bookings</h3>
+                            <div class="booking-filters">
+                                <button class="filter-btn active" data-status="all">All</button>
+                                <button class="filter-btn" data-status="Requested">Pending</button>
+                                <button class="filter-btn" data-status="Confirmed">Confirmed</button>
+                                <button class="filter-btn" data-status="Completed">Completed</button>
+                                <button class="filter-btn" data-status="Cancelled">Cancelled</button>
+                            </div>
+                        </div>
+                        <div id="allBookingsList">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading bookings...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div class="dashboard__section" id="section-profile">
+                        <h3>My Profile</h3>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="profile-info">
+                                    <h4 id="profileName">Loading...</h4>
+                                    <p id="profileEmail">Loading...</p>
+                                </div>
+                            </div>
+
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="profileFullName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="profileEmailInput" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" id="profilePhone" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Address</label>
+                                        <input type="text" id="profileAddress">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save Changes
+                                    </button>
+                                    <button type="button" class="btn btn-outline" id="changePasswordBtn">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div class="dashboard__section" id="section-notifications">
+                        <div class="section-header">
+                            <h3>Notifications</h3>
+                            <button class="btn btn-sm btn-outline" id="markAllReadBtn">
+                                <i class="fas fa-check-double"></i> Mark All as Read
+                            </button>
+                        </div>
+                        <div id="notificationsList">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading notifications...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <div class="dashboard__section" id="section-addresses">
+                        <div class="section-header">
+                            <h3>Saved Addresses</h3>
+                            <button class="btn btn-primary btn-sm" id="addAddressBtn">
+                                <i class="fas fa-plus"></i> Add New Address
+                            </button>
+                        </div>
+                        <div id="addressesList">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading addresses...</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3><i class="fas fa-bolt"></i> DOTECH</h3>
+                    <p>We Got It for You!</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Quick Links</h4>
+                    <a href="#services">Services</a>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer__social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 DOTECH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="loginModalClose">&times;</button>
+            <h2>Welcome Back!</h2>
+            <p class="modal__subtitle">Login to book services and manage your account</p>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>Email or Phone</label>
+                    <input type="text" id="loginEmail" required placeholder="Enter your email or phone">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <p class="form-footer">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="signupModalClose">&times;</button>
+            <h2>Create Account</h2>
+            <p class="modal__subtitle">Join DOTECH and book services instantly</p>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signupPhone" required placeholder="+974 XXXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                <p class="form-footer">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content modal__content--large">
+            <button class="modal__close" id="bookingModalClose">&times;</button>
+            <h2>Book Service</h2>
+            <div id="bookingContent">
+                <!-- Will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dashboard.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

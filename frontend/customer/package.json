@@ -1,0 +1,8 @@
+{
+    "name": "dotech-customer-site",
+    "version": "1.0.0",
+    "description": "DOTECH Customer Website",
+    "scripts": {
+        "start": "npx http-server -p 8080 -o"
+    }
+}
